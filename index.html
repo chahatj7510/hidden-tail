@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hidden Tail · Meet Scout</title>
+  <meta name="description" content="Scout is a virtual sales assistant that figures out why a customer is hesitating before it tries to sell them anything.">
+  <link rel="icon" href="img/scout-fox.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="img/scout-fox.svg" alt=""><span>Hidden Tail</span></a>
+    <nav><a href="#how">How it works</a><a href="#real">Real businesses</a><a href="#about">About</a></nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img class="fox" src="img/scout-fox.svg" alt="Scout the fox">
+    <h1>Hidden Tail</h1>
+    <p class="tagline">There's always more to the story.</p>
+    <p class="lead">Meet <strong>Scout</strong>, a virtual sales assistant that figures out <em>why</em> a customer is hesitating before it tries to sell them anything.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="chat.html">Chat with Scout</a>
+      <a class="btn btn-light" href="#how">How it works</a>
+    </div>
+  </section>
+
+  <!-- The problem -->
+  <section class="section" id="problem">
+    <div class="eyebrow">The idea</div>
+    <h2>Most chatbots answer the question. Scout looks for the reason.</h2>
+    <p class="intro">When customers hesitate, they rarely say why. They ask a simple question, get a simple answer, and leave. A good salesperson asks a few more questions first. Scout is built to do the same: <strong>diagnose before you pitch.</strong></p>
+    <div class="compare">
+      <div class="card plain">
+        <h3>A typical FAQ chatbot</h3>
+        <div class="mini-chat">
+          <p class="c">Do you have wedding dresses under $2,000?</p>
+          <p class="s">Yes! Aria is $1,450 and Juniper is $1,800.</p>
+          <p class="c">Okay, thanks.</p>
+        </div>
+        <p style="color:var(--text-2); margin:0.9rem 0 0;">The customer leaves. The real problem never comes up.</p>
+      </div>
+      <div class="card scout">
+        <h3>Scout</h3>
+        <div class="mini-chat">
+          <p class="c">Do you have wedding dresses under $2,000?</p>
+          <p class="s">We do! Before I suggest one, what seems to be the problem with most places you've looked?</p>
+          <p class="c">Honestly, every shop has the same sleeves.</p>
+          <p class="s">I totally understand. So, what sleeves do YOU need?</p>
+        </div>
+        <p style="color:var(--text-2); margin:0.9rem 0 0;">Scout finds out she wants crested bell sleeves, a rare option this shop actually offers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how" style="padding-top:1rem;">
+    <div class="eyebrow">How it works</div>
+    <h2>Four steps, every conversation</h2>
+    <p class="intro">Scout follows 24 rules I wrote from interviews with sales professionals and professors, and from research on AI in sales.</p>
+    <div class="steps">
+      <div class="card step"><h3>Ask first, suggest later</h3><p>Scout starts with open-ended questions to get to know the customer. It doesn't suggest a product until it understands what they need.</p></div>
+      <div class="card step"><h3>Listen to exact words</h3><p>Words like "every shop" or "I think?" are clues. Scout notices them and asks about them, the way a skilled salesperson would.</p></div>
+      <div class="card step"><h3>Check every worry</h3><p>Scout checks each worry with a simple yes-or-no question, asks "Is there anything else?", and asks which worry matters most.</p></div>
+      <div class="card step"><h3>Write a summary</h3><p>The customer gets a summary: what's been holding them back, how this business can help, their next step, and who to call.</p></div>
+    </div>
+    <p class="intro" style="margin-top:1.6rem;">Scout is also respectful: it says it's a virtual assistant if you ask, it's never pushy, and it never asks for private information like income, age, or contact details.</p>
+  </section>
+
+  <!-- Real businesses -->
+  <section class="band" id="real">
+    <div class="section">
+      <div class="eyebrow">Why it matters</div>
+      <h2>How this helps real businesses</h2>
+      <p class="intro">Small businesses lose customers every day without ever learning why. Scout is a prototype of a tool that can find out.</p>
+      <div class="real-grid">
+        <div class="card"><h3>🔍 Finds the real reason</h3><p>Instead of guessing, a business learns what actually stops customers from buying: price, timing, trust, or something it already offers but never mentioned.</p></div>
+        <div class="card"><h3>📄 One sheet, any business</h3><p>Scout only knows what's on a business's info sheet. To use it for a real shop, the owner fills out one sheet. The code doesn't change.</p></div>
+        <div class="card"><h3>🤝 Helps the customer too</h3><p>Every customer leaves with a clear summary, a next step, and the right person to call, even when the shop doesn't have what they need.</p></div>
+      </div>
+      <p class="quote">The businesses on this site are made up on purpose, the same way pilots train in a flight simulator before flying real passengers. Each practice customer has a known hidden reason, so I can measure whether Scout really finds it. Next, I plan to use Scout with a real small business.</p>
+    </div>
+  </section>
+
+  <!-- Try it -->
+  <section class="section" id="try">
+    <div class="eyebrow">Try it</div>
+    <h2>Pick a business and chat with Scout</h2>
+    <p class="intro">Pretend you're a customer who isn't sure yet. Maybe the price worries you, or you can't find exactly what you need. Don't say it right away, and see if Scout figures it out.</p>
+    <div class="biz-grid" id="homeGrid"></div>
+  </section>
+
+  <!-- About -->
+  <section class="band" id="about">
+    <div class="section about">
+      <div class="card">
+        <h3>About this web version</h3>
+        <ul>
+          <li>It follows Scout's rules with a <strong>script</strong>, so it works without AI in any browser, on any device.</li>
+          <li>Because it's scripted, it can miss things a person would catch. It does best with short, clear answers.</li>
+          <li><strong>Nothing you type is saved or sent anywhere.</strong> The chat only lives in your browser tab.</li>
+          <li>All five businesses are made up. Phone numbers and emails are not real.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>About the research</h3>
+        <ul>
+          <li><strong>Research question:</strong> Can an AI agent that diagnoses before responding identify a client's hidden reason for hesitating more reliably than a generic chatbot?</li>
+          <li>The full Scout runs on an AI model in my Mac app, Hidden Tail. I test it against a plain FAQ chatbot that gets the same business information.</li>
+          <li>Based on interviews with sales professionals and professors, and on Fischer et al. (2022), <a href="https://doi.org/10.54941/ahfe1001456" target="_blank" rel="noopener">Artificial intelligence in B2B sales</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a class="btn btn-primary" href="chat.html" style="margin-bottom:1.4rem;">Chat with Scout</a>
+    <div>Hidden Tail · an ISM Original Work project · 2026</div>
+  </footer>
+
+  <script src="js/businesses.js"></script>
+  <script>
+    // Builds the 5 business cards from businesses.js (text only, no HTML from data).
+    (function () {
+      var grid = document.getElementById("homeGrid");
+      BUSINESSES.forEach(function (b) {
+        var a = document.createElement("a");
+        a.className = "card biz-card";
+        a.href = "chat.html?b=" + b.id;
+        a.style.setProperty("--accent", b.accent);
+        [["emoji", b.emoji], ["label", b.label], ["name", b.name], ["blurb", b.blurb]].forEach(function (pair) {
+          var span = document.createElement("span");
+          span.className = pair[0];
+          span.textContent = pair[1];
+          a.appendChild(span);
+        });
+        grid.appendChild(a);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Scout the Fox">
+  <path d="M26 54 L34 12 L58 38 Z" fill="#E8833A"/>
+  <path d="M94 54 L86 12 L62 38 Z" fill="#E8833A"/>
+  <path d="M33 46 L37 24 L50 38 Z" fill="#FFE6D3"/>
+  <path d="M87 46 L83 24 L70 38 Z" fill="#FFE6D3"/>
+  <circle cx="60" cy="64" r="38" fill="#E8833A"/>
+  <ellipse cx="60" cy="82" rx="26" ry="18" fill="#FFF7F0"/>
+  <ellipse cx="46" cy="60" rx="5" ry="6.5" fill="#1A1A1A"/>
+  <ellipse cx="74" cy="60" rx="5" ry="6.5" fill="#1A1A1A"/>
+  <circle cx="47.8" cy="57.5" r="1.8" fill="#FFFFFF"/>
+  <circle cx="75.8" cy="57.5" r="1.8" fill="#FFFFFF"/>
+  <ellipse cx="60" cy="77" rx="5.5" ry="4" fill="#1A1A1A"/>
+  <path d="M53 85 Q60 91 67 85" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M36 98 L84 98 L60 118 Z" fill="#1F5F8B"/>
+</svg>
