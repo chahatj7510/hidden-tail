@@ -254,6 +254,110 @@ function rulesHold(name, run) {
   check("budget given early: no budget question", asked.length === 0, asked.join(" / "));
 })();
 
+// ── 15. Bugs found by chatting with the live site (Dec 2026) ──
+(function () {
+  const t = Scout._test;
+  // Names: feelings and "-ing" words are not names.
+  ["I'm wondering if you have cheap dresses", "Im wondering about cakes", "I'm curious about your cars", "I'm worried about the price",
+    "i'm nervous", "I'm excited!", "Im browsing", "I'm considering adopting", "I'm unsure", "I'm searching for a cake",
+    "I'm after a cheap car", "im kinda lost", "I'm stressed", "It's expensive everywhere", "This is hard"].forEach((x) => {
+    check("name: '" + x + "' has no name", t.extractName(x) === null, t.extractName(x));
+  });
+  [["hi im maya", "Maya"], ["Hi, I'm Maya and I need a dress", "Maya"], ["Maya here", "Maya"], ["call me Sam", "Sam"],
+    ["It's Priya!", "Priya"], ["I'm Dev, looking for a car", "Dev"], ["Hi I'm Chahat and I was wondering about dresses", "Chahat"]].forEach(([x, want]) => {
+    check("name: '" + x + "' → " + want, t.extractName(x) === want, t.extractName(x));
+  });
+  const wonder = play("bridal", ["Hi! I was wondering if you have dresses with sleeves"]);
+  check("no 'Nice to meet you, Wondering'", !wonder.bubbles.some((b) => /Nice to meet you/.test(b)), wonder.bubbles.join(" / "));
+
+  // Numbers are answers, not "unsure" or "yes".
+  const cake = Scout.newChat(biz("bakery"));
+  Scout.opening(cake);
+  check("'maybe $150?' is not unsure", !t.analyze(cake, "maybe $150?").unsure);
+  check("'maybe 25 kids' is not unsure", !t.analyze(cake, "maybe 25 kids").unsure);
+  check("'probably 1500 max' is not a yes", !t.analyze(cake, "probably 1500 max").yes);
+  check("budget: 'probably 1500 max'", t.parseBudget("probably 1500 max", false) === 1500, t.parseBudget("probably 1500 max", false));
+  check("budget: '25 kids' is not a budget, even after the budget question", t.parseBudget("maybe 25 kids", true) === null);
+
+  // Questions: only real questions get "I don't want to guess".
+  check("'What I want is something fun' is not a question", !t.analyze(cake, "What I want is something fun").question);
+  check("'I was wondering if you have cupcakes' is a question", t.analyze(cake, "I was wondering if you have cupcakes").question);
+  const help = play("autos", ["Hi I'm Sam", "can you help me?", "how much is the cheapest car"]);
+  check("'can you help me?' gets a real answer", help.bubbles.some((b) => b.includes("exactly what I'm here for")), help.bubbles.join(" / "));
+  check("'cheapest car' gets the real price", help.bubbles.some((b) => b.includes("$8,900")), help.bubbles.join(" / "));
+  check("price questions are not sent to the team", !help.bubbles.some((b) => b.includes("don't want to guess")), help.bubbles.join(" / "));
+
+  // Swearing about prices is not abuse, but swearing AT Scout still is (test 8).
+  const swear = play("music", ["hey", "my daughter wants to learn piano", "this shit is expensive though"]);
+  check("'this shit is expensive' does not end the chat", swear.chat.stage !== "ended", swear.bubbles.join(" / "));
+  check("'this shit is expensive' is heard as price", swear.chat.mentioned.includes("price"), JSON.stringify(swear.chat.mentioned));
+
+  // Not everything is a complaint, a date, or an adult beginner.
+  check("'the same breed my grandma had' is not a generalization", !t.analyze(cake, "the same breed my grandma had, a beagle").generalization);
+  check("'I want everyone in the family to love it' is not a generalization", !t.analyze(cake, "I want everyone in the family to love it").generalization);
+  check("'every shop has the same boring sleeves' IS a generalization", t.analyze(cake, "every shop I've been to has the same boring sleeves").generalization);
+  const may = play("bakery", ["hi", "a cake", "I may want cupcakes too"]);
+  check("'I may want cupcakes' is not a date", may.chat.timeline === null, may.chat.timeline);
+  const kid = play("music", ["Hello! My son wants guitar lessons", "he's 12, never played"]);
+  check("a 12-year-old who never played is not 'starting as an adult'", !kid.chat.mentioned.includes("adult"), JSON.stringify(kid.chat.mentioned));
+  check("'My son wants guitar lessons' skips 'Who are the lessons for'", !kid.bubbles.some((b) => b.includes("Who are the lessons for")), kid.bubbles.join(" / "));
+  const car = play("autos", ["Hi", "last time I bought a car it broke down after a week"]);
+  check("'broke down' is heard as reliability", car.chat.mentioned.includes("reliability"), JSON.stringify(car.chat.mentioned));
+  const price = Scout.newChat(biz("autos"));
+  Scout.opening(price);
+  check("'the price mostly' is heard as price", t.analyze(price, "the price mostly").matched.includes("price"));
+
+  // Scout doesn't ask what the client already told it.
+  const pet = play("rescue", ["hey there", "a cat probably", "I live alone in a small apartment and work 9 to 5", "nope first time"]);
+  check("'first time' skips 'Have you had a pet before?'", !pet.bubbles.some((b) => b.includes("Have you had a pet before")), pet.bubbles.join(" / "));
+
+  // "Anything else?" is asked once, not twice in a row.
+  const once = play("rescue", ["Hi, I'm Jordan", "I want a dog that's good with kids", "the same breed my grandma had, a beagle",
+    "I want everyone in the family to love it", "my landlord might say no", "yes", "nothing else"]);
+  check("one 'anything else' then the summary", once.result.done === true && !once.bubbles.some((b) => b.includes("Anything else at all")), once.bubbles.slice(-3).join(" / "));
+  const two = play("autos", ["Hi", "This is stressful honestly, I don't trust dealers", "yes", "my credit isn't great either", "yes", "no", "Trusting the dealer"]);
+  check("picking the main worry finishes the chat", two.result.done === true && two.chat.mainReason === "trust", two.bubbles.slice(-3).join(" / "));
+  const loop = play("bakery", ["Im browsing", "a cake", "next weekend", "50", "not sure", "yes", "the price", "yes", "no"]);
+  check("'no' after 'What else is on your mind?' finishes", loop.result.done === true, loop.bubbles.slice(-2).join(" / "));
+
+  // The same "Got it." is never said twice in a row.
+  const acks = ["Got it.", "That makes sense.", "Thanks for sharing that.", "I hear you.", "Okay, that helps.", "Good to know."];
+  [wonder, may, kid, pet, once, loop].forEach((run, i) => {
+    const firsts = run.bubbles.filter((b) => acks.includes(b));
+    check("no repeated acknowledgment in a row (" + i + ")", firsts.every((b, j) => j === 0 || b !== firsts[j - 1]), firsts.join(" / "));
+  });
+
+  // 500 random chats: no crashes, no "undefined", and every chat gets to an end.
+  const pool = ["hi", "hey I'm Ana", "I'm wondering about prices", "yes", "no", "idk", "maybe", "not sure", "ok", "the price",
+    "it's too expensive", "my budget is 500", "next month", "I'm worried", "every place is the same", "nobody listens",
+    "what do you sell?", "how much is it", "can you help me?", "I'm curious", "lol", "that's it", "nothing else",
+    "Yes, one more thing", "No, that's it", "my mom doesn't like it", "I don't have time", "I rent", "I'm scared",
+    "Do you deliver?", "thanks", "I think?", "probably 2000", "in 2 weeks", "I'm Maya and I'm nervous", "this is my first time"];
+  let seed = 7;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  let problems = [];
+  let ended = 0;
+  BUSINESSES.forEach((b) => {
+    for (let k = 0; k < 100; k += 1) {
+      const chat = Scout.newChat(b);
+      Scout.opening(chat);
+      for (let i = 0; i < 45; i += 1) {
+        const line = pool[Math.floor(rnd() * pool.length)];
+        let r;
+        try { r = Scout.reply(chat, line); } catch (e) { problems.push(b.id + " crashed on '" + line + "': " + e); break; }
+        if (/undefined|null|NaN|\[object/.test(r.messages.join(" "))) problems.push(b.id + ": " + r.messages.join(" "));
+        if (r.done || r.ended) {
+          ended += 1;
+          if (/undefined|NaN/.test(JSON.stringify(Scout.buildSummary(chat)))) problems.push(b.id + ": bad summary");
+          break;
+        }
+      }
+    }
+  });
+  check("random chats: no crashes or broken text", problems.length === 0, problems.slice(0, 3).join(" || "));
+  check("random chats: all 500 reach the end", ended === 500, ended);
+})();
+
 // ── 13. Every business has the parts the page needs ──
 BUSINESSES.forEach((b) => {
   check(b.id + ": has discovery questions", b.discovery.length >= 5);

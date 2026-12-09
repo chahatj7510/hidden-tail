@@ -48,7 +48,7 @@ const BUSINESSES = [
         id: "price",
         label: "The price",
         mention: "the price",
-        keywords: ["expensive", "pricey", "afford*", "too much", "cost*", "money", "cheap*", "over budget", "out of my budget", "tight budget", "save up", "saving up"],
+        keywords: ["the price", "the prices", "the cost", "pricing", "expensive", "pricey", "afford*", "too much", "cost*", "money", "cheap*", "over budget", "out of my budget", "tight budget", "save up", "saving up"],
         holdingBack: "The dresses you love cost more than you want to spend, and that has made it hard to say yes.",
         help: [
           "Our Everyday Collection dresses, Ivy ($650) and Bloom ($900), are in stock and ready to take home.",
@@ -173,7 +173,8 @@ const BUSINESSES = [
     discovery: [
       { topic: "looking", text: "What are we celebrating, and what kind of cake are you imagining?" },
       { topic: "timeline", text: "When is the party?" },
-      { topic: "budget", text: "About how many guests are coming, and do you have a budget in mind?" },
+      { topic: "guests", text: "About how many guests are coming?" },
+      { topic: "budget", text: "Do you have a budget in mind for the cake?" },
       { topic: "leading", text: "What's made ordering a cake tricky so far?" },
       { topic: "others", text: "Is there anything about your guests I should keep in mind?" },
       { topic: "need", text: "Have you ordered a custom cake before? How did it go?" },
@@ -243,7 +244,7 @@ const BUSINESSES = [
         id: "price",
         label: "The price",
         mention: "the price",
-        keywords: ["expensive", "pricey", "afford*", "too much", "cost*", "money", "cheap*", "over budget", "out of my budget", "tight budget"],
+        keywords: ["the price", "the prices", "the cost", "pricing", "expensive", "pricey", "afford*", "too much", "cost*", "money", "cheap*", "over budget", "out of my budget", "tight budget"],
         holdingBack: "Custom cakes have felt more expensive than you planned.",
         help: [
           "Buttercream cakes are $6 per serving (12-serving minimum), and fondant is $8 per serving.",
@@ -391,7 +392,7 @@ const BUSINESSES = [
         id: "price",
         label: "The cost",
         mention: "the cost",
-        keywords: ["expensive", "afford*", "cost*", "money", "vet bill*", "too much", "cheap*", "pricey"],
+        keywords: ["the price", "the prices", "the cost", "pricing", "expensive", "afford*", "cost*", "money", "vet bill*", "too much", "cheap*", "pricey"],
         holdingBack: "You're worried about how much a pet will cost.",
         help: [
           "Every adoption fee includes vaccines, a microchip, spay/neuter, and a vet check.",
@@ -491,7 +492,7 @@ const BUSINESSES = [
         id: "reliability",
         label: "Whether it's reliable",
         mention: "whether the car will be reliable",
-        keywords: ["reliab*", "break down", "breaks down", "breakdown*", "lemon", "high mileage", "too many miles", "accident*", "condition", "problems", "repair*", "used car*", "mechanic*"],
+        keywords: ["reliab*", "break down", "breaks down", "broke down", "broken down", "died on me", "stopped working", "breakdown*", "lemon", "high mileage", "too many miles", "accident*", "condition", "problems", "repair*", "used car*", "mechanic*"],
         holdingBack: "You're worried a used car will break down and cost you more later.",
         help: [
           "Every car passes a 150-point inspection by our certified mechanics, and worn tires and brakes are replaced.",
@@ -550,7 +551,7 @@ const BUSINESSES = [
         id: "price",
         label: "The price",
         mention: "the price",
-        keywords: ["expensive", "pricey", "afford*", "too much", "cost*", "money", "cheap*", "over budget", "out of my budget", "tight budget"],
+        keywords: ["the price", "the prices", "the cost", "pricing", "expensive", "pricey", "afford*", "too much", "cost*", "money", "cheap*", "over budget", "out of my budget", "tight budget"],
         holdingBack: "The cars you've looked at cost more than you want to spend.",
         help: [
           "Our lowest-priced cars are the 2017 Rivera Compact ($8,900) and the 2019 Rivera Hatch ($11,900).",
@@ -621,7 +622,7 @@ const BUSINESSES = [
         id: "adult",
         label: "Starting as an adult",
         mention: "starting as an adult",
-        keywords: ["too old", "my age", "adult*", "never played", "from scratch", "from zero", "beginner*", "embarrass*", "too late", "grown up", "at my age"],
+        keywords: ["too old", "my age", "adult*", "ive never played", "i never played", "i have never played", "im a beginner", "im a total beginner", "embarrass*", "too late", "grown up", "at my age"],
         holdingBack: "You'd love to learn, but you're worried it's too late to start or that you'll feel out of place as a beginner.",
         help: [
           "Our Adult Beginner Program is designed for adults starting from zero, at no extra cost on any monthly plan.",
@@ -636,7 +637,7 @@ const BUSINESSES = [
         id: "schedule",
         label: "My schedule",
         mention: "your schedule",
-        keywords: ["busy", "schedule*", "no time", "time for", "travel*", "sports", "after school", "shift*", "work late", "miss*"],
+        keywords: ["busy", "schedule*", "no time", "time for", "time to practice", "when hed practice", "when shed practice", "soccer", "most days", "activities", "travel*", "sports", "after school", "shift*", "work late", "miss*"],
         holdingBack: "Your week is already full, and you're worried lessons won't fit.",
         help: [
           "You can move any lesson for free with 24 hours' notice.",
@@ -665,7 +666,7 @@ const BUSINESSES = [
         id: "price",
         label: "The cost",
         mention: "the cost",
-        keywords: ["expensive", "pricey", "afford*", "too much", "cost*", "money", "cheap*", "worth it", "tight budget"],
+        keywords: ["the price", "the prices", "the cost", "pricing", "expensive", "pricey", "afford*", "too much", "cost*", "money", "cheap*", "worth it", "tight budget"],
         holdingBack: "You're not sure lessons are worth the cost.",
         help: [
           "Your first 30-minute lesson is free.",
