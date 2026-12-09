@@ -129,7 +129,8 @@
     return w.length >= 2 && !NOT_NAMES.has(w) && !/ing$/.test(w);
   }
 
-  function extractName(rawText) {
+  // onlyClear: later in the chat, a one-word answer like "Chocolate" is not a name.
+  function extractName(rawText, onlyClear) {
     const text = String(rawText).replace(/[’‘`]/g, "'");
     // 1. "My name is ___" or "call me ___" always means a name.
     const strong = /\b(?:my name is|my name's|name's|call me|i go by)\s+([a-z][a-z'-]{1,20})/gi;
@@ -139,7 +140,7 @@
     }
     // 2. "I'm ___" or "it's ___" is a name only if it looks like one: written with a capital letter,
     //    or followed by the end of a sentence or a word like "and" ("hi im maya and...").
-    const weak = /\b(i'?m|i am|it'?s|this is)\s+([a-z][a-z'-]{1,20})([^a-z'-]*)([a-z]*)/gi;
+    const weak = /\b(i'?m|i am|it'?s|this is)\s+([a-z][a-z'-]{1,20})(?=([^a-z'-]*)([a-z]*))/gi; // (peeks at the next word without using it up)
     while ((m = weak.exec(text)) !== null) {
       const word = m[2];
       const next = m[4];
@@ -150,6 +151,7 @@
       if (okName(word) && nameLike && (!needsCapital || capital)) return capitalize(word.toLowerCase());
     }
     // 3. A short reply like "Maya" or "Hi, Maya here"
+    if (onlyClear) return null;
     const words = text.replace(/[^a-z' ]/gi, " ").split(/\s+/).filter(Boolean);
     const rest = words.filter((w) => !["hi", "hello", "hey", "yo", "here"].includes(w.toLowerCase()));
     if (rest.length === 1 && words.length <= 3 && okName(rest[0]) && /^[a-z][a-z-]{1,20}$/i.test(rest[0])) {
@@ -577,7 +579,9 @@
     a.quote = quoteGeneralization(text);
     chat.said.push(text);
     noteAnswers(chat, a);
-    if (chat.stage !== "start" && !chat.name && /\b(my name is|my names|call me)\b/.test(lower)) chat.name = extractName(text);
+    // A name given later ("im Maya btw") still counts, and Scout says hi.
+    let lateName = null;
+    if (chat.stage !== "start" && !chat.name) lateName = chat.name = extractName(text, true);
 
     // Remember the budget and timeline for the summary.
     const budget = parseBudget(text, chat.lastTopic === "budget");
@@ -598,6 +602,13 @@
     // The client asked Scout a question (Rule 13).
     const answer = a.question ? answerQuestion(chat, a, text) : null;
 
+    const result = replyForStage(chat, a, text, lower, answer);
+    if (lateName && result.messages.length) result.messages.unshift("Nice to meet you, " + lateName + "!");
+    return result;
+  }
+
+  // The reply for each stage of the chat (start → chat → anythingElse → priority → final → done).
+  function replyForStage(chat, a, text, lower, answer) {
     switch (chat.stage) {
       case "start": {
         chat.name = extractName(text);

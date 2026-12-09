@@ -270,6 +270,11 @@ function rulesHold(name, run) {
   const wonder = play("bridal", ["Hi! I was wondering if you have dresses with sleeves"]);
   check("no 'Nice to meet you, Wondering'", !wonder.bubbles.some((b) => /Nice to meet you/.test(b)), wonder.bubbles.join(" / "));
 
+  const late = play("bridal", ["hi! i was wondering if you have dresses with sleeves", "I'm curious, im Maya btw", "Chocolate"]);
+  check("a name given later counts", late.chat.name === "Maya" && late.bubbles.includes("Nice to meet you, Maya!"), late.chat.name + " / " + late.bubbles.join(" / "));
+  const word = play("bakery", ["hi", "Chocolate"]);
+  check("a one-word answer later is not a name", word.chat.name === null, word.chat.name);
+
   // Numbers are answers, not "unsure" or "yes".
   const cake = Scout.newChat(biz("bakery"));
   Scout.opening(cake);
