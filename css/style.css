@@ -32,6 +32,7 @@ body {
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0 0 0.4em; }
 a { color: var(--scout-blue); }
 img { max-width: 100%; }
+[hidden] { display: none !important; } /* app.js hides the view that isn't showing */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ───────── Buttons ───────── */
@@ -145,8 +146,12 @@ img { max-width: 100%; }
 
 footer { text-align: center; padding: 2.4rem 1.4rem 3rem; color: var(--text-2); font-size: 0.9rem; }
 
-/* ───────── Chat page ───────── */
-.chat-page { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+/* ───────── Chat view ─────────
+   In the chat view the page stops scrolling and fills the screen exactly:
+   the top bar stays at the top, and only the messages scroll. */
+body.in-chat { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+.chat-view { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.topbar nav a[aria-current="page"] { color: var(--scout-blue); font-weight: 600; }
 .chat-layout { flex: 1; display: grid; grid-template-columns: 270px 1fr; min-height: 0; }
 
 .sidebar {

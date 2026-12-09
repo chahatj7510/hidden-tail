@@ -2,76 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chat with Scout · Hidden Tail</title>
-  <meta name="description" content="Chat with Scout, a virtual sales assistant that finds out what's really holding you back before it suggests anything.">
-  <link rel="icon" href="img/scout-fox.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Hidden Tail</title>
+  <!-- The site is now a single-page app. This file only sends old chat.html links to the new chat view. -->
+  <script>
+    var b = new URLSearchParams(location.search).get("b");
+    location.replace("index.html#/chat" + (b ? "/" + encodeURIComponent(b) : ""));
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=index.html#/chat"></noscript>
 </head>
-<body>
-  <div class="chat-page">
-    <header class="topbar">
-      <a class="brand" href="index.html"><img src="img/scout-fox.svg" alt=""><span>Hidden Tail</span></a>
-      <nav><a href="index.html">Home</a><a href="index.html#how">How it works</a><a href="index.html#about">About</a></nav>
-    </header>
-
-    <div class="chat-layout">
-      <!-- Sidebar: Scout + the business picker -->
-      <aside class="sidebar" aria-label="Pick a business">
-        <div class="who">
-          <img src="img/scout-fox.svg" alt="Scout the fox">
-          <div><strong>Scout</strong><small>Your virtual assistant</small></div>
-        </div>
-        <h2>Business</h2>
-        <div class="biz-list" id="bizList"></div>
-        <p class="note">This web version of Scout follows a script, so it works without AI. Nothing you type is saved or sent anywhere.</p>
-      </aside>
-
-      <!-- Chat -->
-      <main class="chat-main" id="chatMain">
-        <div class="welcome" id="welcome">
-          <img src="img/scout-fox.svg" alt="Scout the fox">
-          <h1>Who would you like to shop with?</h1>
-          <p>Pick a business. Then chat with Scout as if you were a customer who's not quite sure about buying yet. Scout will try to figure out what's holding you back.</p>
-          <div class="biz-grid" id="welcomeGrid"></div>
-        </div>
-
-        <div id="chatArea" class="chat-area" hidden>
-          <div class="banner">
-            <div class="icon" id="bizIcon" aria-hidden="true"></div>
-            <div>
-              <div class="label" id="bizLabel"></div>
-              <h1 id="bizName"></h1>
-              <div class="sub">Chat with Scout, your virtual assistant</div>
-            </div>
-            <button class="btn btn-light btn-small new-client" id="newClient" type="button">New client</button>
-          </div>
-
-          <div class="notice" id="switchNotice" hidden>
-            <span id="switchText"></span>
-            <button class="btn btn-blue btn-small" id="switchYes" type="button">Start over</button>
-            <button class="btn btn-outline btn-small" id="switchNo" type="button">Cancel</button>
-          </div>
-
-          <div class="messages" id="messages" aria-live="polite"></div>
-          <div class="chips" id="chips"></div>
-
-          <form class="composer" id="composer" autocomplete="off">
-            <label class="sr-only" for="input">Your message</label>
-            <div class="row">
-              <textarea id="input" rows="1" placeholder="Type a message…" maxlength="600"></textarea>
-              <button class="btn done" id="doneBtn" type="button">I'm done</button>
-              <button class="btn send" id="sendBtn" type="submit">Send ↵</button>
-            </div>
-            <div class="hint">Press Return to send · Shift + Return for a new line</div>
-          </form>
-        </div>
-      </main>
-    </div>
-  </div>
-
-  <script src="js/businesses.js"></script>
-  <script src="js/scout.js"></script>
-  <script src="js/chat.js"></script>
-</body>
+<body><p><a href="index.html#/chat">Go to Hidden Tail</a></p></body>
 </html>

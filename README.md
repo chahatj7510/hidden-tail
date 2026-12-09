@@ -10,15 +10,32 @@ no AI, no API, and no account. It runs entirely in the visitor's browser. Nothin
 sent anywhere. The full AI version of Scout is the Hidden Tail Mac app, which is what the research
 experiment uses.
 
+## A single-page app
+
+The whole site is **one page**, `index.html`, with two views: **Home** and **Chat**. Clicking a
+link never loads a new page. `js/app.js` reads the part of the link after the `#` and shows the
+right view:
+
+| Link | Shows |
+|---|---|
+| `…/hidden-tail/` | Home |
+| `…/hidden-tail/#about` | Home, scrolled to the About section |
+| `…/hidden-tail/#/chat` | Chat, pick a business |
+| `…/hidden-tail/#/chat/autos` | Chat with Brightway Pre-Owned Autos (ids are in `js/businesses.js`) |
+
+Because the page never reloads, a chat in progress is kept if you look at Home and come back, and
+the browser's Back button still works.
+
 ## Files
 
 | File | What it does |
 |---|---|
-| `index.html` | Home page: the idea, how Scout works, how it helps real businesses, about |
-| `chat.html` | The chat page: pick a business, chat, then Reveal the summary |
+| `index.html` | The single page: the Home view and the Chat view |
+| `js/app.js` | Switches between the two views based on the link (the "router") |
 | `js/businesses.js` | The 5 made-up businesses. Facts are copied from `data/businesses/` info sheets |
 | `js/scout.js` | Scout's brain: which question to ask next, and the summary (each step names its rule) |
-| `js/chat.js` | Shows the messages, buttons, typing dots, and summary card on the page |
+| `js/chat.js` | Runs the Chat view: messages, buttons, typing dots, and the summary card |
+| `chat.html` | Only sends old `chat.html` links to the new Chat view |
 | `css/style.css` | Colors, fonts, and layout (from `docs/ui-design.md`), including phone sizes |
 | `img/scout-fox.svg` | Scout the fox |
 | `tests/` | Practice chats that check Scout follows the rules |

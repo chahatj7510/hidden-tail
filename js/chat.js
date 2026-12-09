@@ -1,6 +1,7 @@
 /*
- * chat.js: runs the chat page (chat.html).
+ * chat.js: runs the chat view of the page (the part inside #chatView in index.html).
  * It shows messages and buttons. All of Scout's thinking happens in scout.js.
+ * app.js decides when the chat view is on screen and calls ScoutChat.open().
  *
  * Safety note: everything typed by the client is shown with textContent,
  * never as HTML, so nobody can inject code into the page.
@@ -20,7 +21,7 @@
   function bizCard(b) {
     const a = document.createElement("a");
     a.className = "card biz-card";
-    a.href = "chat.html?b=" + b.id;
+    a.href = "#/chat/" + b.id;
     a.style.setProperty("--accent", b.accent);
     a.addEventListener("click", (e) => { e.preventDefault(); askToSwitch(b); });
     [["emoji", b.emoji], ["label", b.label], ["name", b.name], ["blurb", b.blurb]].forEach(([cls, text]) => {
@@ -61,6 +62,7 @@
     if (business && b.id === business.id) return;
     if (!clientSpoke) { start(b); return; }
     pendingSwitch = b;
+    keepLink();   // the link keeps naming the current chat until the client says "Start over"
     $("switchText").textContent = "Start over with " + b.name + "? This chat will be cleared.";
     $("switchNotice").hidden = false;
   }
@@ -81,7 +83,7 @@
     $("bizLabel").textContent = b.label;
     $("bizName").textContent = b.name;
     document.title = "Chat with Scout · " + b.name;
-    history.replaceState(null, "", "chat.html?b=" + b.id);
+    keepLink();
 
     $("welcome").hidden = true;
     $("chatArea").hidden = false;
@@ -291,7 +293,7 @@
     newBtn.addEventListener("click", () => start(business));
     const home = document.createElement("a");
     home.className = "btn btn-outline";
-    home.href = "index.html#about";
+    home.href = "#about";
     home.textContent = "How Scout works";
     again.append(newBtn, home);
     body.appendChild(again);
@@ -319,8 +321,22 @@
   $("switchYes").addEventListener("click", () => pendingSwitch && start(pendingSwitch));
   $("switchNo").addEventListener("click", () => { pendingSwitch = null; $("switchNotice").hidden = true; });
 
-  // ───────── Start ─────────
+  // ───────── Links (the part after # in the address bar) ─────────
+
+  // Makes the address bar show the current chat, e.g. "#/chat/autos".
+  // replaceState changes the link without adding a Back-button step or reloading.
+  function keepLink() {
+    if (business) history.replaceState(null, "", "#/chat/" + business.id);
+  }
+
+  // Called by app.js whenever the chat view is shown. id is "" or a business id.
+  function open(id) {
+    const b = BUSINESSES.find((x) => x.id === id);
+    if (b) askToSwitch(b);       // starts it, or asks "Start over?" if a chat is going
+    else keepLink();             // plain "#/chat": keep any chat in progress
+    document.title = business ? "Chat with Scout · " + business.name : "Chat with Scout · Hidden Tail";
+  }
+
   renderPicker();
-  const fromLink = BUSINESSES.find((b) => b.id === new URLSearchParams(location.search).get("b"));
-  if (fromLink) start(fromLink);
+  window.ScoutChat = { open };
 })();
