@@ -245,6 +245,15 @@ function rulesHold(name, run) {
   check("sale: Hybrid $21,800 − $500 = $21,300", 21800 - 500 === autos.options.find((o) => o.name === "2021 Crestline Hybrid").price);
 })();
 
+// ── 14. Scout doesn't ask what the client already said (found in a live test) ──
+(function () {
+  const when = play("bridal", ["I'm Maya", "My wedding is next fall"]);
+  check("timeline given early: no \"When is the big day?\"", !when.bubbles.some((x) => x.includes("When is the big day?")), when.bubbles.slice(-2).join(" / "));
+  const cost = play("bakery", ["I'm Leo", "A birthday cake for my son, about $80", "This Saturday", "Chocolate", "Just family"]);
+  const asked = cost.bubbles.filter((x) => /budget|spend/i.test(x));
+  check("budget given early: no budget question", asked.length === 0, asked.join(" / "));
+})();
+
 // ── 13. Every business has the parts the page needs ──
 BUSINESSES.forEach((b) => {
   check(b.id + ": has discovery questions", b.discovery.length >= 5);

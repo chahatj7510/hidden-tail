@@ -277,6 +277,18 @@
   // intro: something to say first (an answer, or a short "Got it.").
   // introIsThanks: true when the intro is only a polite "Got it.", which is skipped
   // when Scout is about to ask about the client's exact words.
+  // Skips a get-to-know-you question the client already answered,
+  // e.g. "My wedding is next fall" already answers "When is the big day?"
+  function skipAnswered(chat) {
+    const list = chat.business.discovery;
+    while (chat.discoveryIndex < list.length) {
+      const topic = list[chat.discoveryIndex].topic;
+      const known = (topic === "timeline" && chat.timeline) || (topic === "budget" && chat.budget !== null);
+      if (!known) break;
+      chat.discoveryIndex += 1;
+    }
+  }
+
   function nextMove(chat, a, intro, introIsThanks) {
     let prefix = intro ? [intro] : [];
     const ask = (text, chips, pending) => {
@@ -325,6 +337,7 @@
     }
 
     // 5. Rule 6: a worry is confirmed, so dig one more time.
+    skipAnswered(chat);
     const discoveryLeft = chat.discoveryIndex < chat.business.discovery.length;
     if (chat.confirmed.length && (chat.questions >= MIN_QUESTIONS || !discoveryLeft)) {
       chat.stage = "anythingElse";
