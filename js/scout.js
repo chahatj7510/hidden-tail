@@ -440,7 +440,7 @@
     // Rule 10: honest about being a virtual assistant.
     if (ASKS_IF_AI.test(lower)) {
       const back = chat.lastQuestion ? " " + chat.lastQuestion : "";
-      return say(chat, ["Good question! I'm Scout, a virtual assistant, not a person. This website version follows a script, so I might miss things, but I'll do my best." + back]);
+      return say(chat, ["Good question! I'm Scout, a virtual assistant, not a person." + back]);
     }
 
     if (WHAT_DO_YOU_MEAN.test(lower) && chat.lastQuestion) {
