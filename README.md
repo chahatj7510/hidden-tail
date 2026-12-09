@@ -5,10 +5,8 @@
 A website where anyone can chat with **Scout**, a virtual sales assistant that figures out *why* a
 customer is hesitating before it suggests anything ("diagnose before you pitch").
 
-This web version follows Scout's rules (`RULES.md` in the project) with a **script**, so it needs
-no AI, no API, and no account. It runs entirely in the visitor's browser. Nothing typed is saved or
-sent anywhere. The full AI version of Scout is the Hidden Tail Mac app, which is what the research
-experiment uses.
+Scout follows its 24 rules (`RULES.md` in the project) step by step, so it needs no AI, no API,
+and no account. It runs entirely in the visitor's browser. Nothing typed is saved or sent anywhere.
 
 ## A single-page app
 

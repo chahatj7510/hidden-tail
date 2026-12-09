@@ -1,7 +1,7 @@
 /*
- * scout.js: Scout's brain for the website version.
+ * scout.js: Scout's brain.
  *
- * This version has NO AI. It follows Scout's rules (RULES.md) with a script:
+ * Scout has NO AI. It follows Scout's rules (RULES.md) step by step:
  *   1. Get to know the client with open-ended questions first (Rules 1–3).
  *   2. Notice the client's exact words: worries, generalizations like
  *      "every shop", and unsure answers like "I think?" (Rule 4).
